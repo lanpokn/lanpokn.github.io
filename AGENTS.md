@@ -150,7 +150,21 @@ For layout, include, Sass, config, or navigation changes, prefer a local Jekyll 
 - Preserve front matter in Jekyll pages.
 - Use relative paths and existing asset directories (`images/`, `files/`, `assets/`) consistently.
 
-## Deployment
+## Permanent CV PDF Export
+
+Keep PDF export available as a maintained feature. `index.html` is the shared
+content source for both the live homepage and the submission PDF. Printing moves
+the sidebar to the document beginning and uses continuous A4 pages, with no
+sticky or scrolling panels. Print layout lives in `assets/css/cv.css`.
+
+Run `node tools/export-cv-pdf.mjs` to regenerate
+`files/Haiqian_Han_CV_web.pdf`. See `PDF_EXPORT.md` for requirements and usage.
+After homepage content or print-layout changes, regenerate and visually inspect
+the PDF before publishing. Preserve hyperlinks and all existing CV sections.
+Do not overwrite the separate older `files/Haiqian_Han_CV.pdf` by accident.
+Keep this guidance synchronized between `AGENTS.md` and `CLAUDE.md`.
+
+## Site Deployment
 
 Deployment is handled by GitHub Pages from the `master` branch after push. Builds usually complete within a few minutes.
 

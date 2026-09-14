@@ -591,20 +591,35 @@ strong {
 }
 
 @media print {
+  @page { size: A4; margin: 12mm 12mm 13mm; }
+
+  html { background: #fff; }
+
   body {
     background: #fff;
+    font-size: 10pt;
+    line-height: 1.2;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .cv-page {
     display: block;
     width: auto;
+    min-height: 0;
+    padding: 0;
   }
 
   .profile-panel {
+    display: grid;
+    grid-template-columns: 28mm minmax(0, 1fr);
+    gap: 7mm;
     position: static;
     height: auto;
-    padding: 0;
+    padding: 0 0 5mm;
     border-right: 0;
+    overflow: visible;
+    break-inside: avoid;
   }
 
   .cv-content {
@@ -615,4 +630,46 @@ strong {
   a {
     text-decoration: none;
   }
+
+  .portrait { width: 28mm; height: auto; margin: 0; }
+  .name { font-size: 23pt; }
+  .role { font-size: 13pt; }
+  .name-line { margin-bottom: 2mm; }
+  .contact-row { font-size: 10pt; margin-bottom: 3mm; }
+  .about-block { margin-top: 0; }
+  .about-block p { margin: 1mm 0 2mm; }
+  .label { font-size: 11pt; }
+  .profile-links { font-size: 10pt; margin: 2mm 0; }
+  .pdf-download { display: none; }
+  .interest-line { font-size: 10.5pt; }
+  .section, .section.compact { margin-top: 4mm; }
+  .first-section { margin-top: 4mm; }
+  .section-heading { font-size: 16pt; margin-bottom: 2.5mm; break-after: avoid; }
+  .section-heading::after { height: 3px; }
+  .rows, .simple-rows, .pub-list { display: block; }
+  .timeline-row { grid-template-columns: 37mm 4mm minmax(0, 1fr); gap: 3mm; }
+  .timeline-row .date { font-size: 9pt; }
+  .timeline-row, .simple-row, .intern-row, .pub-card { break-inside: avoid; margin-bottom: 2mm; }
+  .date, .skill-label { text-align: right; }
+  .bookmark { display: block; width: 2.8mm; height: 4.5mm; }
+  .entry-top { grid-template-columns: minmax(0, 1fr) auto; gap: 3mm; }
+  .degree-line, .entry-title { font-size: 12pt; }
+  .degree { min-width: 13mm; }
+  .edu-logo { width: 5mm; max-height: 5mm; margin: 0 2mm 0 0; vertical-align: -1mm; }
+  .location { font-size: 9pt; }
+  .coursework { margin-top: 1mm; }
+  .pub-card { padding: 2mm 9mm 2mm 3mm; min-height: 0; border-radius: 2mm; }
+  .pub-meta { grid-template-columns: 5mm minmax(0, 1fr) minmax(0, 1fr); gap: 2mm; margin-bottom: 1.5mm; }
+  .venue { font-size: 10pt; text-align: right; }
+  .pub-title { font-size: 11pt; margin-bottom: 1mm; }
+  .pub-link { font-size: 12pt; right: 3mm; top: 50%; transform: translateY(-50%); }
+  .intern-row { grid-template-columns: 22mm minmax(0, 1fr) auto; gap: 3mm; }
+  .intern-logo { width: 22mm; max-height: 12mm; }
+  .intern-title { font-size: 12pt; }
+  .intern-desc { font-size: 10pt; }
+  .intern-date { font-size: 9pt; }
+  .simple-row, .teaching .simple-row, .skills .simple-row { grid-template-columns: 27mm 4mm minmax(0, 1fr); gap: 3mm; }
+  .award-text, .skill-label, .skill-value { font-size: 10pt; }
+  section[aria-labelledby="awards-heading"], .skills { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
 }
